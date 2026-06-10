@@ -1,0 +1,44 @@
+============================
+       INSTRUCCIONES
+==============================
+
+------------------------------------------
+1. CONFIGURACIÓN Y EJECUCIÓN DEL SERVIDOR
+--------------------------
+
+# 1. Inicializar el módulo:
+go mod init tareas-go-api
+
+# 2. Descargar Gorilla Mux:
+go get -u github.com/gorilla/mux
+
+# 3. Registrar dependencias:
+go mod tidy
+
+----------------------------
+2. COMANDOS PARA ACCIONES
+--------------------------------------
+
+# A) CREAR una nueva tarea (POST)
+curl.exe -X POST -H "Content-Type: application/json" -d "{\"title\":\"ejemplo\", \"done\":false}" http://localhost:8080/tareas
+
+# B) OBTENER TODAS las tareas (GET)
+curl.exe http://localhost:8080/tareas
+
+# C) OBTENER UNA tarea específica por ID
+curl.exe http://localhost:8080/tareas/1
+
+# D) ACTUALIZAR una tarea por ID
+curl.exe -X PUT -H "Content-Type: application/json" -d "{\"title\":\"ejemplo\", \"done\":true}" http://localhost:8080/tareas/1
+
+# E) ELIMINAR una tarea por ID
+curl.exe -X DELETE http://localhost:8080/tareas/1
+
+=--=-=-==-=-=-=-=-RETO-=-=-=-=-=-=-=-=-=-=-=-=-=-
+
+# F) BÚSQUEDA por título (GET)
+curl.exe "http://localhost:8080/tareas/search?title=ejemplo"
+
+# G) FILTRADO por estado (GET)
+# (Sustituye "true" por "false" según lo que necesites)
+curl.exe "http://localhost:8080/tareas/filter?done=true"
